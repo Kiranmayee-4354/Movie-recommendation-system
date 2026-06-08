@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Movie Recommendation System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <h1>🎬 CineMatch AI</h1>
+
+    <p class="subtitle">
+        Discover movies similar to your favorites
+    </p>
+
+    <form action="/recommend" method="POST">
+
+        <input
+            type="text"
+            name="movie"
+            placeholder="Enter movie name exactly..."
+            required>
+
+        <button type="submit">
+            Recommend
+        </button>
+
+    </form>
+
+    {% if recommendations %}
+
+    <div class="results">
+
+        <h2>
+            Recommendations for
+            "{{ movie_name }}"
+        </h2>
+
+        {% for movie in recommendations %}
+
+        <div class="movie-card">
+            {{ movie }}
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
